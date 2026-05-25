@@ -1,0 +1,59 @@
+{
+  "name": "vsc-copy-with-lineno",
+  "displayName": "Copy with Absolute Path and Lines",
+  "description": "Copy the selection's location as @<absolute_path>#L<start>[-end], for pasting into Claude / ChatGPT so the AI knows exactly which file and lines you mean.",
+  "version": "1.0.0",
+  "publisher": "znzryb",
+  "author": {
+    "name": "znzryb",
+    "email": "znzryb34@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/znzryb/VSC-copy-with-lineno.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "copyWithLineno.copy",
+        "title": "Copy with Absolute Path and Lines"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "copyWithLineno.copy",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@100"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "copyWithLineno.copy",
+        "key": "ctrl+alt+meta+c",
+        "mac": "ctrl+alt+cmd+c",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.3.0"
+  }
+}
